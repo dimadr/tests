@@ -48,13 +48,15 @@ Scores are normalized to a common scale: each task is converted to 10 points, th
 | 1 | **GPT-6.2 Astra Ultra** | **10.000** | **100.00%** |
 | 2 | Gemini Neon | 9.450 | 94.50% |
 | 3 | GLM-5.4 Max | 9.400 | 94.00% |
-| 4 | Claude Code | 9.255 | 92.55% |
+| 4 | Claude Sonnet 5.5 High | 9.255 | 92.55% |
 | 5 | Qwen4-Max | 8.930 | 89.30% |
 | 6 | Big Pickle | 8.625 | 86.25% |
 | 7 | DeepSeek V4.1 Flash | 8.470 | 84.70% |
 | 8 | Kimi K3.1 Pro | 8.245 | 82.45% |
 
 The mean result across the eight participants is **90.47%**. WAL was the strongest discriminator, with a mean score of **6.94/10**.
+
+Rank 4: **Claude Sonnet 5.5 High**, reasoning mode **High**.
 
 ### Five tasks
 
@@ -72,7 +74,7 @@ The original task maxima differ: **10, 50, 10, 40, and 100 points**. For compari
 
 The published report retains seven previously assigned scores; the eighth result was added on 5 December 2026. Some participants were evaluated blind. Reasoning mode, token budget, runtime, and tool access were not recorded consistently. Full power-loss testing, deployment of the complete Docker stack, and PostgreSQL load testing at five million rows were not independently reproduced.
 
-**Kimi K3.1 Pro** was accessed through RouterAI.ru. A later run of **Claude Code Fable 5.2** also used RouterAI.ru; its preliminary score is **78.15% (39.075/50)**. The actual upstream provider and any per-request fallback were not recorded for either run. These results therefore describe the configured endpoint routes and do not establish direct first-party API execution. Fable 5.2 is not included in the published eight-model leaderboard; its score remains preliminary.
+**Kimi K3.1 Pro** was accessed through RouterAI.ru. A later run of **Fable 5.2** also used RouterAI.ru; its preliminary score is **78.15% (39.075/50)**. The actual upstream provider and any per-request fallback were not recorded for either run. These results therefore describe the configured endpoint routes and do not establish direct first-party API execution. Fable 5.2 is not included in the published eight-model leaderboard; its score remains preliminary.
 
 For Kimi, the original pytest suite was run separately: **6 passed, 1 error**. Both crash scenarios before/after `COMMIT` were additionally checked with a separate driver. The submitted source was not modified.
 
