@@ -4,9 +4,9 @@
 
 ### Testing models under non-standard engineering and practical conditions
 
-**August: 10 tests · September: 5 tests · October: 5 tests · First independent answer · No hints or retakes**
+**August: 10 tests · September: 5 tests · October: 5 tests · November: 5 tests · First independent answer · No hints or retakes**
 
-[October 2026 — Series 4](S4_итоги_октябрь_2026.html) · [September 2026 — Series 3](https://dimadr.github.io/tests/llm_test_september_2026.html) · [August 2026 — Series 1–2](https://dimadr.github.io/tests/llm_test_august_2026.html)
+[November 2026 — Series 5](LLM_November_2026_v2.html) · [October 2026 — Series 4](S4_итоги_октябрь_2026.html) · [September 2026 — Series 3](https://dimadr.github.io/tests/llm_test_september_2026.html) · [August 2026 — Series 1–2](https://dimadr.github.io/tests/llm_test_august_2026.html)
 
 </div>
 
@@ -29,11 +29,56 @@ What matters more in these tasks is the ability to:
 - avoid inventing a defect merely because the prompt asks to find one;
 - re-check the original requirements after producing a solution.
 
-Full rankings and per-test score matrices are available for [October Series 4](S4_итоги_октябрь_2026.html), [September Series 3](https://dimadr.github.io/tests/llm_test_september_2026.html), and the [August Series 1–2 archive](https://dimadr.github.io/tests/llm_test_august_2026.html).
+Full rankings and per-test score matrices are available for [November Series 5](LLM_November_2026_v2.html), [October Series 4](S4_итоги_октябрь_2026.html), [September Series 3](https://dimadr.github.io/tests/llm_test_september_2026.html), and the [August Series 1–2 archive](https://dimadr.github.io/tests/llm_test_august_2026.html).
 
 ---
 
-## October 2026 · Series 4 (S4)
+## November 2026 · Series 5 (S5)
+
+**5 engineering tasks · 8 scored models in the published report.** This series tests software reliability, network calculations, crash consistency, container infrastructure, and historical data integrity. Unlike the October series, all five November tasks are technical.
+
+[**Open the November HTML report: leaderboard, per-task scores, and technical reviews**](LLM_November_2026_v2.html)
+
+### November leaderboard
+
+Scores are normalized to a common scale: each task is converted to 10 points, the total is out of 50, and the percentage is calculated against 50.
+
+| Rank | Model | Average / 10 | Result |
+|---:|---|---:|---:|
+| 1 | **GPT-6.2 Astra Ultra** | **10.000** | **100.00%** |
+| 2 | Gemini Neon | 9.450 | 94.50% |
+| 3 | GLM-5.4 Max | 9.400 | 94.00% |
+| 4 | Claude Code | 9.255 | 92.55% |
+| 5 | Qwen4-Max | 8.930 | 89.30% |
+| 6 | Big Pickle | 8.625 | 86.25% |
+| 7 | DeepSeek V4.1 Flash | 8.470 | 84.70% |
+| 8 | Kimi K3.1 Pro | 8.245 | 82.45% |
+
+The mean result across the eight participants is **90.47%**. WAL was the strongest discriminator, with a mean score of **6.94/10**.
+
+### Five tasks
+
+- **S5-1 — fault-tolerant scheduler:** Python, SQLite, Europe/Berlin time zone, DST transitions, downtime recovery, ten concurrent instances, and crashes before/after `COMMIT`.
+- **S5-2 — rack migration:** buddy CIDR allocation, policy-based routing, and probabilistic RAID6 reliability calculations.
+- **S5-3 — crash-consistent WAL:** Linux, concurrent writes, short writes, `fsync`, segment rotation, crash recovery, and at-least-once delivery.
+- **S5-4 — Docker / Vector Labs:** Dockerfile, Compose, PostgreSQL, container networking, OOM, restart policies, safe cleanup, and CI/CD.
+- **S5-5 — bi-temporal inventory:** event and as-known balances, journal audit, serial numbers, and design of `balance_at()` for a five-million-row journal.
+
+Exact task prompts and control cases remain unpublished to preserve the ability to test new participants independently.
+
+### Methodology and limitations
+
+The original task maxima differ: **10, 50, 10, 40, and 100 points**. For comparison, each result is normalized using `raw score / task maximum × 10`; all five normalized task scores have equal weight. The total is out of 50, and the percentage is `total × 2`. Partial architectural scores are expert judgments; a solution does not lose points merely because it differs from the reference design.
+
+The published report retains seven previously assigned scores; the eighth result was added on 5 December 2026. Some participants were evaluated blind. Reasoning mode, token budget, runtime, and tool access were not recorded consistently. Full power-loss testing, deployment of the complete Docker stack, and PostgreSQL load testing at five million rows were not independently reproduced.
+
+**Kimi K3.1 Pro** was accessed through RouterAI.ru. A later run of **Claude Code Fable 5.2** also used RouterAI.ru; its preliminary score is **78.15% (39.075/50)**. The actual upstream provider and any per-request fallback were not recorded for either run. These results therefore describe the configured endpoint routes and do not establish direct first-party API execution. Fable 5.2 is not included in the published eight-model leaderboard; its score remains preliminary.
+
+For Kimi, the original pytest suite was run separately: **6 passed, 1 error**. Both crash scenarios before/after `COMMIT` were additionally checked with a separate driver. The submitted source was not modified.
+
+---
+
+## October 2026 · Series 4 (S4, archived)
 
 **5 tasks · 10 scored models.** Alongside engineering scenarios, Series 4 introduced two real-world tasks: navigation and analysis of a human conflict. The purpose is to identify useful model capabilities and limitations—not to pursue a perfectly complete benchmark at any cost.
 
@@ -447,6 +492,9 @@ The purpose of the project is to expose differences in engineering reasoning and
 
 ## Links
 
+**November 2026 — results**  
+[S5 — leaderboard and technical reviews](LLM_November_2026_v2.html)
+
 **October 2026 — results**  
 [S4 — final scorecard](S4_итоги_октябрь_2026.html)
 
@@ -463,6 +511,6 @@ https://github.com/dimadr/tests
 
 <div align="center">
 
-August–October 2026
+August–November 2026
 
 </div>
